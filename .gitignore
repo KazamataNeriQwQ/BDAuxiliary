@@ -1,0 +1,16 @@
+build/
+.gradle/
+.idea/
+*.iml
+local.properties
+app/.cxx/
+libs/api-102.0.0.aar
+libs/api-102.0.0.jar
+libs/libxposed-service-102.aar
+libs/libxposed-service-102-sources.jar
+libs/shizuku-*.aar
+*.log
+.vs/
+
+tools/keystore/*.jks
+tools/keystore/*.bks

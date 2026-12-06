@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BDAuxiliary</string>
+    <string name="module_description">调整棕色尘埃2的内容版本与语音。</string>
+
+    <string name="title">BDAuxiliary</string>
+    <string name="subtitle">调整棕色尘埃2</string>
+    <string name="game_version_checking">正在检查游戏版本…</string>
+    <string name="game_version_format">游戏版本：%1$s</string>
+    <string name="game_version_not_installed">游戏版本：未安装</string>
+    <string name="rva_status_checking">适配状态：检查中…</string>
+    <string name="rva_status_not_started">适配状态：未完成启动，请先启动棕色尘埃2</string>
+    <string name="rva_status_resolving">适配状态：正在适配…</string>
+    <string name="rva_status_ok">适配状态：已适配</string>
+    <string name="rva_status_partial">适配状态：未适配</string>
+
+
+    <string name="authorized_app">授权应用</string>
+    <string name="priv_badge_checking">检查中</string>
+    <string name="priv_badge_granted">已授权</string>
+    <string name="priv_badge_needs">需要授权</string>
+    <string name="priv_badge_none">未授权</string>
+    <string name="priv_none_app">未授权</string>
+    <string name="priv_none_detail">Shizuku 未运行 · root 不可用</string>
+    <string name="priv_needs_app">未授权</string>
+    <string name="priv_needs_detail">Shizuku/SUI 正在运行，点击授权。</string>
+    <string name="priv_detail_format">%1$s · uid %2$d</string>
+    <string name="priv_detail_su">su · uid 0 · root</string>
+    <string name="priv_tag_adb">ADB</string>
+    <string name="priv_tag_root">root</string>
+
+    <string name="section_content">内容版本</string>
+    <string name="art_version">美术版本</string>
+    <string name="art_playstore">Play Store</string>
+    <string name="art_onestore">ONEstore</string>
+    <string name="art_r18">R18</string>
+
+    <string name="voice_version">语音版本</string>
+    <string name="voice_playstore">Play Store</string>
+    <string name="voice_r18">R18</string>
+
+    <string name="fallback_title">回退</string>
+
+    <string name="section_app">外观</string>
+    <string name="hide_icon_title">隐藏桌面图标</string>
+    <string name="hide_icon_desc">隐藏后可通过“BDAuxiliary”快捷设置磁贴重新打开此页面。</string>
+
+    <string name="privilege_checking">正在检查权限…</string>
+    <string name="privilege_desc">使用 Shizuku 或 root 重启棕色尘埃2。Shizuku ADB 模式和 root 都可以重启游戏。</string>
+    <string name="priv_mode_root">root（uid 0）</string>
+    <string name="priv_mode_adb">ADB（uid 2000）</string>
+    <string name="priv_granted_short">已授权</string>
+    <string name="priv_need_permission">需要授权</string>
+    <string name="priv_not_running">未运行</string>
+    <string name="priv_available">可用</string>
+    <string name="priv_unavailable">不可用</string>
+    <string name="priv_line_shizuku">Shizuku：%1$s</string>
+    <string name="priv_line_root">Root（su）：%1$s</string>
+    <string name="priv_line_effective">当前生效：%1$s</string>
+    <string name="priv_effective_none">无</string>
+    <string name="priv_none">没有 Shizuku 权限，也没有 root。</string>
+    <string name="priv_root_su">root（su）</string>
+    <string name="grant_privilege">授权</string>
+    <string name="restart_game">重启游戏</string>
+    <string name="privilege_granted">权限已授予。</string>
+    <string name="privilege_requesting">正在请求授权…</string>
+    <string name="privilege_waiting">正在等待 Shizuku 授权…</string>
+    <string name="privilege_none">没有 Shizuku 权限，也没有 root。</string>
+    <string name="restart_done">已发送重启命令，正在打开棕色尘埃2。</string>
+    <string name="restart_failed">重启游戏失败：%1$s</string>
+    <string name="icon_hidden">桌面图标已隐藏。可通过“BDAuxiliary”快捷设置磁贴重新打开。</string>
+
+    <string name="restart_need_privilege">没有 Shizuku 或 root 权限，请点击顶部授权卡片。</string>
+    <string name="restart_and_open">启动棕色尘埃2</string>
+
+    <string name="section_language">语言</string>
+    <string name="language_title">应用语言</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh">简体中文</string>
+
+    <string-array name="language_names">
+        <item>@string/lang_system</item>
+        <item>English</item>
+        <item>简体中文</item>
+        <item>繁體中文</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Español</item>
+        <item>Português (Brasil)</item>
+        <item>Русский</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>ไทย</item>
+        <item>Tiếng Việt</item>
+        <item>Bahasa Indonesia</item>
+    </string-array>
+
+    <string name="section_about">关于</string>
+    <string name="about_title">关于 BDAuxiliary</string>
+    <string name="about_desc">运行状态、鸣谢与开源许可</string>
+    <string name="about_subtitle">棕色尘埃2 辅助 · v1.1.0</string>
+    <string name="about_privilege_section">权限模式</string>
+    <string name="section_runtime">运行状态</string>
+    <string name="runtime_status_title">Hook / 偏移报告</string>
+    <string name="resolver_label">解析状态</string>
+    <string name="resolver_done">已完成</string>
+    <string name="resolver_waiting">等待中</string>
+    <string name="resolver_partial">部分完成</string>
+    <string name="resolver_failed">失败</string>
+    <string name="resolver_detail_format">%1$d/%2$d 已安装</string>
+    <string name="runtime_status_waiting">请启动棕色尘埃2以生成运行状态报告。</string>
+    <string name="runtime_status_unavailable">无法读取运行状态，请启动游戏或授予 Shizuku/root 权限。</string>
+    <string name="runtime_status_refresh">刷新</string>
+    <string name="runtime_art_field">CensorshipManager.art</string>
+    <string name="runtime_voice_field">CensorshipManager.voice</string>
+
+    <string name="about_licenses_section">开源组件</string>
+    <string name="license_list_text">libxposed API / Service — Apache-2.0\nShizuku API / Provider — Apache-2.0\nAndroidX Annotation — Apache-2.0</string>
+    <string name="view_licenses">查看许可文本</string>
+    <string name="license_title">开源许可</string>
+    <string name="license_loading">正在加载…</string>
+    <string name="license_error">无法加载许可文本：</string>
+    <string name="back">返回</string>
+
+    <string name="game_version">棕色尘埃2</string>
+    <string name="open_game">打开棕色尘埃2</string>
+    <string name="section_credits">鸣谢</string>
+    <string name="credits_text">BrowndustX 作者 Synae —— 本模块的功能灵感来源。</string>
+
+    <string name="not_installed">未安装</string>
+    <string name="unknown">未知</string>
+    <string name="root_ok">已直接写入配置文件。</string>
+    <string name="root_failed">无法直接写入配置文件（未授予 root），将使用 LSPosed 提供商。</string>
+    <string name="root_pending">正在保存…</string>
+    <string name="saved_remote">已通过 LSPosed 保存。</string>
+</resources>

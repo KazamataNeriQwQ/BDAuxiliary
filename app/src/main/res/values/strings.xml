@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BDAuxiliary</string>
+    <string name="module_description">Adjust BrownDust II content versions and voice.</string>
+
+    <string name="title">BDAuxiliary</string>
+    <string name="subtitle">Adjust BrownDust II</string>
+    <string name="game_version_checking">Checking game version…</string>
+    <string name="game_version_format">Game version: %1$s</string>
+    <string name="game_version_not_installed">Game version: not installed</string>
+    <string name="rva_status_checking">Adaptation: checking…</string>
+    <string name="rva_status_not_started">Adaptation: not initialized — launch BrownDust 2 first</string>
+    <string name="rva_status_resolving">Adaptation: in progress…</string>
+    <string name="rva_status_ok">Adaptation: ready</string>
+    <string name="rva_status_partial">Adaptation: not adapted</string>
+
+
+    <string name="authorized_app">AUTHORIZED APP</string>
+    <string name="priv_badge_checking">CHECKING</string>
+    <string name="priv_badge_granted">GRANTED</string>
+    <string name="priv_badge_needs">PERMISSION NEEDED</string>
+    <string name="priv_badge_none">NOT GRANTED</string>
+    <string name="priv_none_app">Not authorized</string>
+    <string name="priv_none_detail">Shizuku not running · root unavailable</string>
+    <string name="priv_needs_app">Not authorized</string>
+    <string name="priv_needs_detail">Shizuku/SUI is running. Tap to authorize.</string>
+    <string name="priv_detail_format">%1$s · uid %2$d</string>
+    <string name="priv_detail_su">su · uid 0 · root</string>
+    <string name="priv_tag_adb">ADB</string>
+    <string name="priv_tag_root">root</string>
+
+    <string name="section_content">CONTENT VERSIONS</string>
+    <string name="art_version">Art Version</string>
+    <string name="art_playstore">Play Store</string>
+    <string name="art_onestore">ONEstore</string>
+    <string name="art_r18">R18</string>
+
+    <string name="voice_version">Voice Version</string>
+    <string name="voice_playstore">Play Store</string>
+    <string name="voice_r18">R18</string>
+
+    <string name="fallback_title">Fallback</string>
+
+    <string name="section_app">APPEARANCE</string>
+    <string name="hide_icon_title">Hide desktop icon</string>
+    <string name="hide_icon_desc">After hiding, reopen this page from the BDAuxiliary Quick Settings tile.</string>
+
+    <string name="privilege_checking">Checking privilege…</string>
+    <string name="privilege_desc">Restart BrownDust with Shizuku or root. Shizuku ADB mode and root can both restart the game.</string>
+    <string name="priv_mode_root">root (uid 0)</string>
+    <string name="priv_mode_adb">ADB (uid 2000)</string>
+    <string name="priv_granted_short">granted</string>
+    <string name="priv_need_permission">permission needed</string>
+    <string name="priv_not_running">not running</string>
+    <string name="priv_available">available</string>
+    <string name="priv_unavailable">not available</string>
+    <string name="priv_line_shizuku">Shizuku: %1$s</string>
+    <string name="priv_line_root">Root (su): %1$s</string>
+    <string name="priv_line_effective">Effective: %1$s</string>
+    <string name="priv_effective_none">none</string>
+    <string name="priv_none">No Shizuku permission and no root.</string>
+    <string name="priv_root_su">root (su)</string>
+    <string name="grant_privilege">Grant</string>
+    <string name="restart_game">Restart game</string>
+    <string name="privilege_granted">Privilege granted.</string>
+    <string name="privilege_requesting">Requesting authorization…</string>
+    <string name="privilege_waiting">Waiting for Shizuku permission…</string>
+    <string name="privilege_none">No Shizuku permission and no root.</string>
+    <string name="restart_done">Restart command sent. BrownDust II is opening.</string>
+    <string name="restart_failed">Restart failed: %1$s</string>
+    <string name="icon_hidden">Desktop icon hidden. Use the BDAuxiliary Quick Settings tile to reopen.</string>
+
+    <string name="restart_need_privilege">No Shizuku or root permission. Tap the authorization card.</string>
+    <string name="restart_and_open">Launch BrownDust 2</string>
+
+    <string name="section_language">LANGUAGE</string>
+    <string name="language_title">App language</string>
+    <string name="lang_system">System default</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh">简体中文</string>
+
+    <string-array name="language_names">
+        <item>@string/lang_system</item>
+        <item>English</item>
+        <item>简体中文</item>
+        <item>繁體中文</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Español</item>
+        <item>Português (Brasil)</item>
+        <item>Русский</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>ไทย</item>
+        <item>Tiếng Việt</item>
+        <item>Bahasa Indonesia</item>
+    </string-array>
+
+    <string name="section_about">ABOUT</string>
+    <string name="about_title">About BDAuxiliary</string>
+    <string name="about_desc">Runtime status, credits and open-source licenses</string>
+    <string name="about_subtitle">BrownDust II helper · v1.1.0</string>
+    <string name="about_privilege_section">PRIVILEGE MODE</string>
+    <string name="section_runtime">RUNTIME HOOKS</string>
+    <string name="runtime_status_title">Hook / offset report</string>
+    <string name="resolver_label">RESOLVER</string>
+    <string name="resolver_done">Done</string>
+    <string name="resolver_waiting">Waiting</string>
+    <string name="resolver_partial">Partial</string>
+    <string name="resolver_failed">Failed</string>
+    <string name="resolver_detail_format">%1$d/%2$d installed</string>
+    <string name="runtime_status_waiting">Launch BrownDust II to populate the runtime report.</string>
+    <string name="runtime_status_unavailable">Runtime report unavailable. Launch the game or grant Shizuku/root.</string>
+    <string name="runtime_status_refresh">Refresh</string>
+    <string name="runtime_art_field">CensorshipManager.art</string>
+    <string name="runtime_voice_field">CensorshipManager.voice</string>
+
+    <string name="about_licenses_section">OPEN-SOURCE COMPONENTS</string>
+    <string name="license_list_text">libxposed API / Service — Apache-2.0\nShizuku API / Provider — Apache-2.0\nAndroidX Annotation — Apache-2.0</string>
+    <string name="view_licenses">View license texts</string>
+    <string name="license_title">Open-source licenses</string>
+    <string name="license_loading">Loading…</string>
+    <string name="license_error">Could not load licenses:</string>
+    <string name="back">Back</string>
+
+    <string name="game_version">BrownDust II</string>
+    <string name="open_game">Open BrownDust II</string>
+    <string name="section_credits">ACKNOWLEDGEMENTS</string>
+    <string name="credits_text">BrowndustX by Synae — the PC plugin that inspired this module.</string>
+
+    <string name="not_installed">Not installed</string>
+    <string name="unknown">Unknown</string>
+    <string name="root_ok">Direct config file written.</string>
+    <string name="root_failed">Could not write config file directly (root not granted); the LSPosed provider will be used.</string>
+    <string name="root_pending">Saving…</string>
+    <string name="saved_remote">Saved via LSPosed.</string>
+</resources>

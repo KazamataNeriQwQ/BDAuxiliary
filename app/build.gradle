@@ -1,0 +1,120 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Local signing is configured in local.properties (gitignored).
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.isFile()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+
+def signingKeystore = localProperties.getProperty('KEYSTORE')
+def signingStorePass = localProperties.getProperty('KEYSTORE_PASSWORD')
+def signingKeyAlias = localProperties.getProperty('KEY_ALIAS')
+def signingKeyPass = localProperties.getProperty('KEY_PASSWORD') ?: signingStorePass
+def signingKeystoreFile = signingKeystore
+        ? (new File(signingKeystore).isAbsolute()
+                ? new File(signingKeystore)
+                : rootProject.file(signingKeystore))
+        : null
+def hasReleaseSigning = signingKeystoreFile?.isFile() &&
+        signingStorePass && signingKeyAlias
+
+// libxposed-service 102 ships HotReloadResult as a Java record. D8 refuses to
+// dex records from file dependencies with minSdk 26, so remove the record (and
+// its inner enum) and use the Java 8 compatible source replacement instead.
+def filteredServiceJar = tasks.register('filterLibxposedServiceJar', Jar) {
+    archiveBaseName = 'libxposed-service-102'
+    archiveClassifier = 'filtered'
+    destinationDirectory = layout.buildDirectory.dir('filtered-libs')
+    from(zipTree(file('../libs/libxposed-service-102.jar'))) {
+        exclude 'io/github/libxposed/service/HotReloadResult.class'
+        exclude 'io/github/libxposed/service/HotReloadResult$Status.class'
+    }
+}
+
+android {
+    namespace 'moe.browndust2.auxiliary'
+    compileSdk 36
+    ndkVersion '27.3.13750724'
+
+    defaultConfig {
+        applicationId 'moe.browndust2.auxiliary'
+        minSdk 26
+        targetSdk 36
+
+        def inputVersionName = (project.findProperty('versionName') ?: '0.0.0-dev').toString()
+        def versionDate = (project.findProperty('versionDate')
+                ?: new Date().format('yyyyMMdd', TimeZone.getTimeZone('UTC'))).toString()
+        def inputVersionCode = (project.findProperty('versionCode') ?: versionDate).toString()
+        versionCode inputVersionCode.toInteger()
+        versionName "${inputVersionName} (${versionDate})"
+
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_static'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile signingKeystoreFile
+                storePassword signingStorePass
+                keyAlias signingKeyAlias
+                keyPassword signingKeyPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        aidl true
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+}
+
+dependencies {
+    compileOnly files('../libs/libxposed-api-102.jar')
+    compileOnly files('../libs/annotation-1.3.0.jar')
+
+    implementation files(filteredServiceJar)
+    implementation files(
+            '../libs/shizuku-api-13.1.5.jar',
+            '../libs/shizuku-provider-13.1.5.jar',
+            '../libs/shizuku-aidl-13.1.5.jar',
+            '../libs/shizuku-shared-13.1.5.jar'
+    )
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="miui_blue">#3482FF</color>
+    <color name="miui_blue_dark">#2A6BD8</color>
+    <color name="bg">#F5F6F8</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text_primary">#17181A</color>
+    <color name="text_secondary">#8A8F99</color>
+    <color name="divider">#E8EAED</color>
+    <color name="switch_track">#C9D8F5</color>
+</resources>

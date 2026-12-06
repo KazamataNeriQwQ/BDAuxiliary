@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <package android:name="com.neowizgames.game.browndust2" />
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="com.rifsxd.ksunext" />
+        <package android:name="me.weishu.kernelsu" />
+        <package android:name="com.topjohnwu.magisk" />
+        <package android:name="io.github.vvb2060.magisk" />
+        <package android:name="me.bmax.apatch" />
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:description="@string/module_description"
+        android:icon="@drawable/ic_launcher"
+        android:theme="@style/AppTheme"
+        android:hasCode="true"
+        android:allowBackup="false">
+
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- LSPosed Manager opens this even when the launcher icon is disabled. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.AboutActivity"
+            android:exported="false"
+            android:label="@string/about_title" />
+
+        <activity
+            android:name=".ui.LicenseActivity"
+            android:exported="false"
+            android:label="@string/license_title" />
+
+        <!-- Launcher entry; can be disabled from the settings page. -->
+        <activity-alias
+            android:name=".Launcher"
+            android:targetActivity=".ui.SettingsActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:icon="@drawable/ic_launcher"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Quick Settings tile: reopen settings after hiding the desktop icon. -->
+        <service
+            android:name=".service.BdaTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <provider
+            android:name=".module.ConfigProvider"
+            android:authorities="moe.browndust2.auxiliary.config"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+
+        <!-- LSPosed service binder for remote preferences. -->
+        <provider
+            android:name="io.github.libxposed.service.XposedProvider"
+            android:authorities="moe.browndust2.auxiliary.XposedService"
+            android:exported="true" />
+
+        <!-- Shizuku / Sui binder. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="moe.browndust2.auxiliary.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    </application>
+</manifest>

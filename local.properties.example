@@ -1,0 +1,10 @@
+# Copy this file to local.properties and fill in your own values.
+# local.properties is gitignored; never commit real signing secrets.
+
+sdk.dir=/path/to/Android/Sdk
+
+# Release signing
+KEYSTORE=/path/to/your.jks
+KEY_ALIAS=your_alias
+KEYSTORE_PASSWORD=your_store_password
+KEY_PASSWORD=your_key_password
